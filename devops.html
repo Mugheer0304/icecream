@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Mastery Platform</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #334155;
+      --accent: #06b6d4;
+      --accent-hover: #22d3ee;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #475569;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-tab {
+      padding: 12px 24px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .tool-item {
+      background: var(--bg-card);
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .tool-item h4 {
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .tool-item p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tag-primary { background: rgba(6, 182, 212, 0.2); color: var(--accent); }
+    .tag-success { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .tag-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+    .tag-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+    .day-card {
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid var(--accent);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .day-card:hover {
+      background: var(--bg-card);
+      transform: translateX(5px);
+    }
+
+    .day-card.expanded {
+      border-left-color: var(--success);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .day-number {
+      background: var(--accent);
+      color: var(--bg-primary);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .day-title {
+      flex: 1;
+      margin-left: 15px;
+      font-weight: 600;
+    }
+
+    .day-level {
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .level-beginner { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .level-intermediate { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+    .level-advanced { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+    .day-details {
+      display: none;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+    }
+
+    .day-details.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-card);
+      border-radius: 4px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checklist li::before {
+      content: "○";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .checklist li.done::before {
+      content: "✓";
+      color: var(--success);
+    }
+
+    .phase-header {
+      background: linear-gradient(90deg, var(--bg-secondary), var(--bg-card));
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 30px 0 15px 0;
+      border-left: 4px solid var(--accent);
+    }
+
+    .phase-header h2 {
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    .phase-header p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 400px;
+      padding: 12px 20px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .process-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .process-step {
+      background: var(--bg-card);
+      padding: 15px 20px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 120px;
+      border: 1px solid var(--border);
+    }
+
+    .process-step .step-num {
+      background: var(--accent);
+      color: var(--bg-primary);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .process-arrow {
+      color: var(--accent);
+      font-size: 1.5rem;
+    }
+
+    .security-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 15px;
+      background: var(--bg-card);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .security-icon {
+      font-size: 1.5rem;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      background: var(--bg-secondary);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .process-flow { flex-direction: column; }
+      .process-arrow { transform: rotate(90deg); }
+      .day-header { flex-direction: column; align-items: flex-start; }
+      .day-title { margin-left: 0; margin-top: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 DevOps Mastery Platform</h1>
+      <p>Your complete roadmap from Zero to Hero — Tools, Processes, and 100 Days of Hands-On Learning</p>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">100</div>
+        <div class="stat-label">Daily Tasks</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Essential Tools</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Learning Phases</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Possibilities</div>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showTab('roadmap')">📅 100-Day Roadmap</button>
+      <button class="nav-tab" onclick="showTab('tools')">🛠️ DevOps Toolkit</button>
+      <button class="nav-tab" onclick="showTab('processes')">📋 Processes & Techniques</button>
+      <button class="nav-tab" onclick="showTab('security')">🔒 Security Best Practices</button>
+    </div>
+
+    <!-- ROADMAP TAB -->
+    <div id="roadmap" class="tab-content active">
+      <div class="card">
+        <h3>🎯 How to Use This Roadmap</h3>
+        <p>Each day builds upon the previous. Click any day to expand details. Complete tasks in order. Spend 1-2 hours daily. By Day 100, you'll be job-ready.</p>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+        <input type="text" class="search-box" id="daySearch" placeholder="Search days or topics..." onkeyup="searchDays()">
+      </div>
+
+      <div id="days-container">
+        <!-- Phase 1: Foundation (Days 1-10) -->
+        <div class="phase-header">
+          <h2>Phase 1: Foundation & Linux (Days 1-10)</h2>
+          <p>Master the operating system that powers the cloud</p>
+        </div>
+        <div id="phase1-days"></div>
+
+        <!-- Phase 2: Version Control (Days 11-20) -->
+        <div class="phase-header">
+          <h2>Phase 2: Git & Version Control (Days 11-20)</h2>
+          <p>Collaborate like a professional developer</p>
+        </div>
+        <div id="phase2-days"></div>
+
+        <!-- Phase 3: Scripting (Days 21-30) -->
+        <div class="phase-header">
+          <h2>Phase 3: Scripting & Automation (Days 21-30)</h2>
+          <p>Automate everything, eliminate repetition</p>
+        </div>
+        <div id="phase3-days"></div>
+
+        <!-- Phase 4: CI/CD (Days 31-45) -->
+        <div class="phase-header">
+          <h2>Phase 4: CI/CD Pipelines (Days 31-45)</h2>
+          <p>Build, test, and deploy automatically</p>
+        </div>
+        <div id="phase4-days"></div>
+
+        <!-- Phase 5: Containers (Days 46-60) -->
+        <div class="phase-header">
+          <h2>Phase 5: Containers & Docker (Days 46-60)</h2>
+          <p>Package applications consistently</p>
+        </div>
+        <div id="phase5-days"></div>
+
+        <!-- Phase 6: Orchestration (Days 61-75) -->
+        <div class="phase-header">
+          <h2>Phase 6: Kubernetes & Orchestration (Days 61-75)</h2>
+          <p>Manage containers at scale</p>
+        </div>
+        <div id="phase6-days"></div>
+
+        <!-- Phase 7: Cloud & IaC (Days 76-90) -->
+        <div class="phase-header">
+          <h2>Phase 7: Cloud & Infrastructure as Code (Days 76-90)</h2>
+          <p>Provision infrastructure programmatically</p>
+        </div>
+        <div id="phase7-days"></div>
+
+        <!-- Phase 8: Monitoring & Advanced (Days 91-100) -->
+        <div class="phase-header">
+          <h2>Phase 8: Monitoring, Security & Mastery (Days 91-100)</h2>
+          <p>Observe, secure, and optimize production systems</p>
+        </div>
+        <div id="phase8-days"></div>
+      </div>
+    </div>
+
+    <!-- TOOLS TAB -->
+    <div id="tools" class="tab-content">
+      <div class="card">
+        <h3>🛠️ Essential DevOps Toolkit</h3>
+        <p>Curated list of tools every DevOps engineer must know, categorized by function.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🔧 Version Control</h3>
+          <div class="tool-item">
+            <h4>Git</h4>
+            <p>Distributed version control system. The foundation of all DevOps workflows.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Free</span>
+          </div>
+          <div class="tool-item">
+            <h4>GitHub</h4>
+            <p>Cloud-based Git repository hosting with CI/CD, issue tracking, and collaboration.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-warning">Freemium</span>
+          </div>
+          <div class="tool-item">
+            <h4>GitLab</h4>
+            <p>Complete DevOps platform with built-in CI/CD, container registry, and monitoring.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Bitbucket</h4>
+            <p>Atlassian's Git solution with tight Jira integration for enterprise teams.</p>
+            <span class="tag tag-warning">Enterprise</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🔄 CI/CD</h3>
+          <div class="tool-item">
+            <h4>Jenkins</h4>
+            <p>Open-source automation server with 1800+ plugins. The industry standard for CI/CD.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>GitHub Actions</h4>
+            <p>Native CI/CD directly in GitHub repos. YAML-based workflows with marketplace actions.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-warning">Freemium</span>
+          </div>
+          <div class="tool-item">
+            <h4>GitLab CI</h4>
+            <p>Built-in CI/CD with auto-devops capabilities and Kubernetes integration.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>CircleCI</h4>
+            <p>Cloud-native CI/CD with Docker support and parallel job execution.</p>
+            <span class="tag tag-warning">Freemium</span>
+          </div>
+          <div class="tool-item">
+            <h4>ArgoCD</h4>
+            <p>GitOps continuous delivery tool for Kubernetes. Declarative application definitions.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📦 Containers</h3>
+          <div class="tool-item">
+            <h4>Docker</h4>
+            <p>Platform for developing, shipping, and running applications in containers.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Free</span>
+          </div>
+          <div class="tool-item">
+            <h4>Docker Compose</h4>
+            <p>Define and run multi-container Docker applications with YAML.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Free</span>
+          </div>
+          <div class="tool-item">
+            <h4>Podman</h4>
+            <p>Daemonless container engine. Docker alternative with rootless containers.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Harbor</h4>
+            <p>Cloud-native container registry with vulnerability scanning and RBAC.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>☸️ Orchestration</h3>
+          <div class="tool-item">
+            <h4>Kubernetes</h4>
+            <p>Container orchestration platform for automating deployment, scaling, and management.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Helm</h4>
+            <p>Kubernetes package manager. Define, install, and upgrade complex K8s applications.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Kubectl</h4>
+            <p>Command-line tool for controlling Kubernetes clusters.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Free</span>
+          </div>
+          <div class="tool-item">
+            <h4>Minikube</h4>
+            <p>Run Kubernetes locally for development and testing.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>K3s</h4>
+            <p>Lightweight Kubernetes distribution for edge and IoT.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>☁️ Cloud & IaC</h3>
+          <div class="tool-item">
+            <h4>Terraform</h4>
+            <p>Infrastructure as Code tool by HashiCorp. Provision any cloud provider.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>AWS CLI</h4>
+            <p>Command-line interface for Amazon Web Services.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Free</span>
+          </div>
+          <div class="tool-item">
+            <h4>Ansible</h4>
+            <p>Agentless automation tool for configuration management and app deployment.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Pulumi</h4>
+            <p>Infrastructure as Code using familiar programming languages (Python, TypeScript, Go).</p>
+            <span class="tag tag-warning">Freemium</span>
+          </div>
+          <div class="tool-item">
+            <h4>CloudFormation</h4>
+            <p>AWS-native IaC service for modeling and provisioning resources.</p>
+            <span class="tag tag-warning">AWS Only</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📊 Monitoring & Logging</h3>
+          <div class="tool-item">
+            <h4>Prometheus</h4>
+            <p>Open-source monitoring and alerting toolkit with time-series database.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Grafana</h4>
+            <p>Multi-platform analytics and interactive visualization web application.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>ELK Stack</h4>
+            <p>Elasticsearch, Logstash, Kibana — centralized logging and analytics.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Datadog</h4>
+            <p>Cloud monitoring as a service with APM, logs, and infrastructure monitoring.</p>
+            <span class="tag tag-warning">SaaS</span>
+          </div>
+          <div class="tool-item">
+            <h4>Jaeger</h4>
+            <p>Distributed tracing system for monitoring microservices.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔐 Security & Secrets</h3>
+        <div class="grid-3">
+          <div class="tool-item">
+            <h4>Vault</h4>
+            <p>HashiCorp's secrets management and data protection.</p>
+            <span class="tag tag-primary">Essential</span>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Trivy</h4>
+            <p>Container image vulnerability scanner.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>SonarQube</h4>
+            <p>Continuous inspection of code quality and security.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Snyk</h4>
+            <p>Developer security platform for finding and fixing vulnerabilities.</p>
+            <span class="tag tag-warning">Freemium</span>
+          </div>
+          <div class="tool-item">
+            <h4>OWASP ZAP</h4>
+            <p>Open-source web application security scanner.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+          <div class="tool-item">
+            <h4>Falco</h4>
+            <p>Cloud-native runtime security for containers and Kubernetes.</p>
+            <span class="tag tag-success">Open Source</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCESSES TAB -->
+    <div id="processes" class="tab-content">
+      <div class="card">
+        <h3>📋 Standard Deployment Process</h3>
+        <p>Follow this proven workflow for safe, reliable application deployments.</p>
+        <div class="process-flow">
+          <div class="process-step">
+            <div class="step-num">1</div>
+            <div><strong>Plan</strong></div>
+            <small style="color:var(--text-secondary)">Requirements</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">2</div>
+            <div><strong>Code</strong></div>
+            <small style="color:var(--text-secondary)">Develop</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">3</div>
+            <div><strong>Build</strong></div>
+            <small style="color:var(--text-secondary)">Compile</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">4</div>
+            <div><strong>Test</strong></div>
+            <small style="color:var(--text-secondary)">Validate</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">5</div>
+            <div><strong>Release</strong></div>
+            <small style="color:var(--text-secondary)">Package</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">6</div>
+            <div><strong>Deploy</strong></div>
+            <small style="color:var(--text-secondary)">Launch</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">7</div>
+            <div><strong>Operate</strong></div>
+            <small style="color:var(--text-secondary)">Manage</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">8</div>
+            <div><strong>Monitor</strong></div>
+            <small style="color:var(--text-secondary)">Observe</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🚀 Deployment Strategies</h3>
+          <div class="tool-item">
+            <h4>Blue-Green Deployment</h4>
+            <p>Run two identical environments. Switch traffic from Blue (current) to Green (new) instantly. Zero downtime, easy rollback.</p>
+            <span class="tag tag-primary">Recommended</span>
+          </div>
+          <div class="tool-item">
+            <h4>Canary Deployment</h4>
+            <p>Roll out to a small subset of users first. Gradually increase traffic while monitoring. Minimizes blast radius.</p>
+            <span class="tag tag-primary">Recommended</span>
+          </div>
+          <div class="tool-item">
+            <h4>Rolling Deployment</h4>
+            <p>Replace instances one by one. No extra resources needed, but rollback is slower.</p>
+            <span class="tag tag-warning">Common</span>
+          </div>
+          <div class="tool-item">
+            <h4>Recreate Deployment</h4>
+            <p>Shut down old version, deploy new version. Simple but has downtime.</p>
+            <span class="tag tag-danger">Downtime</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📐 Architecture Patterns</h3>
+          <div class="tool-item">
+            <h4>Microservices</h4>
+            <p>Break application into small, independent services. Each service owns its data and can be deployed independently.</p>
+            <span class="tag tag-primary">Modern</span>
+          </div>
+          <div class="tool-item">
+            <h4>Service Mesh (Istio/Linkerd)</h4>
+            <p>Dedicated infrastructure layer for service-to-service communication. Handles retries, timeouts, mTLS, traffic splitting.</p>
+            <span class="tag tag-warning">Advanced</span>
+          </div>
+          <div class="tool-item">
+            <h4>GitOps</h4>
+            <p>Use Git as single source of truth. All changes go through PR. ArgoCD/Flux syncs cluster state with Git repo.</p>
+            <span class="tag tag-primary">Essential</span>
+          </div>
+          <div class="tool-item">
+            <h4>Infrastructure as Code (IaC)</h4>
+            <p>Manage infrastructure through code (Terraform, CloudFormation). Version controlled, testable, repeatable.</p>
+            <span class="tag tag-primary">Essential</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 Pre-Deployment Checklist</h3>
+        <ul class="checklist">
+          <li>Code reviewed and approved (PR merged)</li>
+          <li>All tests passing (unit, integration, e2e)</li>
+          <li>Security scan passed (Snyk, Trivy, SonarQube)</li>
+          <li>Container image built and scanned</li>
+          <li>Configuration validated (YAML lint, schema check)</li>
+          <li>Database migrations planned and tested</li>
+          <li>Rollback plan documented</li>
+          <li>Monitoring dashboards ready</li>
+          <li>On-call team notified</li>
+          <li>Feature flags configured (if needed)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🔧 Environment Management</h3>
+        <div class="grid-3">
+          <div class="tool-item">
+            <h4>Development</h4>
+            <p>Local development environment. Frequent changes, may be unstable.</p>
+          </div>
+          <div class="tool-item">
+            <h4>Testing / QA</h4>
+            <p>Automated and manual testing. Stable, mirrors production closely.</p>
+          </div>
+          <div class="tool-item">
+            <h4>Staging</h4>
+            <p>Pre-production environment. Exact replica of production for final validation.</p>
+          </div>
+          <div class="tool-item">
+            <h4>Production</h4>
+            <p>Live environment serving real users. Strict change control required.</p>
+            <span class="tag tag-danger">Critical</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECURITY TAB -->
+    <div id="security" class="tab-content">
+      <div class="card">
+        <h3>🔒 Security Best Practices for DevOps</h3>
+        <p>Security is not an afterthought — it's built into every stage of the pipeline (DevSecOps).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🛡️ Pipeline Security</h3>
+          <div class="security-item">
+            <div class="security-icon">🔐</div>
+            <div>
+              <h4>Secrets Management</h4>
+              <p>Never commit secrets to Git. Use Vault, AWS Secrets Manager, or sealed secrets in K8s. Rotate credentials regularly.</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">🧪</div>
+            <div>
+              <h4>SAST & DAST</h4>
+              <p>Static (SonarQube, Checkmarx) and Dynamic (OWASP ZAP) Application Security Testing in CI pipeline.</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">📦</div>
+            <div>
+              <h4>Dependency Scanning</h4>
+              <p>Scan for known vulnerabilities in dependencies (Snyk, Dependabot, npm audit).</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">🖼️</div>
+            <div>
+              <h4>Container Image Scanning</h4>
+              <p>Scan every image with Trivy, Clair, or Anchore before pushing to registry. Block high/critical CVEs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🔑 Access & Identity</h3>
+          <div class="security-item">
+            <div class="security-icon">👤</div>
+            <div>
+              <h4>Least Privilege Principle</h4>
+              <p>Grant minimum permissions necessary. Use RBAC in Kubernetes and IAM roles in cloud providers.</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">🔑</div>
+            <div>
+              <h4>MFA Everywhere</h4>
+              <p>Enforce Multi-Factor Authentication for all accounts — cloud console, Git, CI/CD platforms.</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">📋</div>
+            <div>
+              <h4>Audit Logging</h4>
+              <p>Log all access and changes. Forward logs to SIEM. Retain for compliance (typically 1 year).</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">🔄</div>
+            <div>
+              <h4>Regular Rotation</h4>
+              <p>Rotate API keys, certificates, and credentials automatically. Short-lived tokens preferred.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 Security Checklist for Production</h3>
+        <ul class="checklist">
+          <li>Network policies configured (deny-all default)</li>
+          <li>Pod Security Standards enforced</li>
+          <li>Resource limits and requests set</li>
+          <li>Read-only root filesystems</li>
+          <li>Non-root user containers</li>
+          <li>mTLS between services (Service Mesh)</li>
+          <li>WAF enabled for ingress</li>
+          <li>DDoS protection active</li>
+          <li>Backup and disaster recovery tested</li>
+          <li>Incident response plan documented</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🚨 Incident Response Protocol</h3>
+        <div class="process-flow">
+          <div class="process-step">
+            <div class="step-num">1</div>
+            <div><strong>Detect</strong></div>
+            <small style="color:var(--text-secondary)">Alert triggered</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">2</div>
+            <div><strong>Triage</strong></div>
+            <small style="color:var(--text-secondary)">Assess severity</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">3</div>
+            <div><strong>Contain</strong></div>
+            <small style="color:var(--text-secondary)">Limit damage</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">4</div>
+            <div><strong>Eradicate</strong></div>
+            <small style="color:var(--text-secondary)">Remove threat</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">5</div>
+            <div><strong>Recover</strong></div>
+            <small style="color:var(--text-secondary)">Restore service</small>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="step-num">6</div>
+            <div><strong>Learn</strong></div>
+            <small style="color:var(--text-secondary)">Post-mortem</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Day data
+    const days = [
+      // Phase 1: Foundation (1-10)
+      { day: 1, title: "Introduction to DevOps & Linux Basics", level: "beginner", phase: "phase1", details: "Learn what DevOps is, its culture, and why it matters. Install a Linux VM (Ubuntu). Learn basic commands: ls, cd, pwd, mkdir, rm, cp, mv, cat, touch. Understand the Linux filesystem hierarchy." },
+      { day: 2, title: "Linux File Permissions & Users", level: "beginner", phase: "phase1", details: "Master chmod, chown, chgrp. Understand rwx permissions (755, 644). Create users and groups. Learn about sudo and root privileges. Practice with real files." },
+      { day: 3, title: "Linux Process Management", level: "beginner", phase: "phase1", details: "Learn ps, top, htop, kill, killall. Understand process IDs, background processes, and foreground processes. Use nohup and & for background tasks." },
+      { day: 4, title: "Package Managers & Software Installation", level: "beginner", phase: "phase1", details: "Master apt, yum, dnf. Install software from repositories. Learn about .deb and .rpm packages. Understand dependencies and package conflicts." },
+      { day: 5, title: "Text Processing & Pipes", level: "beginner", phase: "phase1", details: "Learn grep, sed, awk, cut, sort, uniq, wc, head, tail. Understand piping (|) and redirection (> , >>, <). Process log files with these tools." },
+      { day: 6, title: "Networking Basics in Linux", level: "beginner", phase: "phase1", details: "Learn ifconfig/ip, ping, netstat, ss, curl, wget, nc. Understand ports, IP addresses, DNS, and routing. Test connectivity between VMs." },
+      { day: 7, title: "SSH & Remote Access", level: "beginner", phase: "phase1", details: "Configure SSH keys (ssh-keygen). Connect to remote servers. Understand sshd_config. Learn about scp and rsync for file transfers." },
+      { day: 8, title: "Systemd & Services", level: "beginner", phase: "phase1", details: "Learn systemctl commands. Start, stop, enable, disable services. Create a simple systemd service. Understand runlevels and targets." },
+      { day: 9, title: "Cron Jobs & Scheduling", level: "beginner", phase: "phase1", details: "Master crontab syntax. Schedule backups and maintenance tasks. Understand cron directories (/etc/cron.*). Test scheduled tasks." },
+      { day: 10, title: "Linux Project Day", level: "beginner", phase: "phase1", details: "Build a mini project: Set up a LAMP/LEMP stack manually. Configure firewall (ufw). Create users with restricted access. Document everything in a README." },
+
+      // Phase 2: Git (11-20)
+      { day: 11, title: "Git Fundamentals", level: "beginner", phase: "phase2", details: "Install Git. Configure user.name and user.email. Initialize a repo. Learn git add, commit, status, log. Understand the staging area." },
+      { day: 12, title: "Git Branching & Merging", level: "beginner", phase: "phase2", details: "Create branches (git branch, checkout -b). Merge branches (fast-forward and recursive). Resolve merge conflicts manually. Delete merged branches." },
+      { day: 13, title: "Git Remote & GitHub", level: "beginner", phase: "phase2", details: "Connect local repo to GitHub. Push, pull, fetch. Understand origin and upstream. Clone repositories. Set up SSH authentication." },
+      { day: 14, title: "Git Advanced Operations", level: "beginner", phase: "phase2", details: "Learn git stash, cherry-pick, revert, reset (soft/hard). Understand reflog. Practice undoing changes safely." },
+      { day: 15, title: "Git Workflow Strategies", level: "beginner", phase: "phase2", details: "Learn Git Flow, GitHub Flow, and trunk-based development. Create feature branches. Use Pull Requests. Code review practices." },
+      { day: 16, title: "Git Hooks & Automation", level: "intermediate", phase: "phase2", details: "Create pre-commit hooks. Validate commit messages. Run linting before commits. Set up Husky for Node.js projects." },
+      { day: 17, title: "Git Tags & Releases", level: "intermediate", phase: "phase2", details: "Create annotated tags. Push tags to remote. Delete tags. Understand semantic versioning (SemVer). Create GitHub releases." },
+      { day: 18, title: "Git Submodules & Monorepos", level: "intermediate", phase: "phase2", details: "Work with git submodules. Understand monorepo strategies. Learn about git worktrees." },
+      { day: 19, title: "Git Rebase & Interactive Rebase", level: "intermediate", phase: "phase2", details: "Rebase vs merge. Interactive rebase (squash, edit, drop). Clean commit history. Golden rule of rebasing." },
+      { day: 20, title: "Git Project Day", level: "intermediate", phase: "phase2", details: "Create a complete project with proper branching strategy. Set up branch protection rules. Write a CONTRIBUTING.md. Simulate a team workflow with multiple branches and PRs." },
+
+      // Phase 3: Scripting (21-30)
+      { day: 21, title: "Bash Scripting Basics", level: "beginner", phase: "phase3", details: "Write your first .sh script. Shebang line. Variables, echo, read. Basic arithmetic. Run scripts with bash and chmod +x." },
+      { day: 22, title: "Bash Conditionals & Loops", level: "beginner", phase: "phase3", details: "if/else/elif statements. for, while, until loops. Case statements. Test operators ([ ], [[ ]])." },
+      { day: 23, title: "Bash Functions & Arrays", level: "beginner", phase: "phase3", details: "Define and call function
